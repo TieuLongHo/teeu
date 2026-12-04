@@ -37,7 +37,7 @@
 <body>
 <main>
   <h1>Privacy policy</h1>
-  <p class="meta">Watchoong browser extension · Operated by TeeU · Last updated 27 November 2026</p>
+  <p class="meta">Watchoong browser extension · Operated by TeeU · Last updated 4 December 2026</p>
 
   <p>Watchoong lets you watch YouTube and Netflix videos together with friends. It keeps everyone's
   play, pause and seek in sync and adds a party chat beside the video. This policy explains what
@@ -47,17 +47,20 @@
   <ul>
     <li>No account, email address or sign-in is needed.</li>
     <li>No analytics, advertising or tracking, and no data is sold or shared with anyone else.</li>
-    <li>Party data is relayed live between the members of a party and is not stored. A room is deleted 10 minutes after its last member leaves.</li>
+    <li>Party data is relayed live between the members of a party and is not stored. A room is deleted at most 10 minutes after its last member leaves.</li>
     <li>The extension reads only YouTube and Netflix pages, and only to control the video and show its buttons and chat.</li>
   </ul>
 
   <h2>Data kept in your browser</h2>
-  <p>These are saved locally in your Chrome profile and never leave your device on their own:</p>
+  <p>These are saved locally in your browser profile and never leave your device on their own:</p>
   <ul>
     <li>your display name, avatar and avatar colour;</li>
     <li>your preferences (chat position, sounds, skip options and similar);</li>
     <li>the room server address, if you changed it;</li>
-    <li>the party you are currently in, so you can rejoin after reloading a page. This is cleared when the browser closes.</li>
+    <li>which emojis you send most, and how often, so your favourites come first in the reaction rows;</li>
+    <li>a random identifier for your browser profile, created by the extension, so you keep your place in a party after reconnecting (it is sent only as described below);</li>
+    <li>a short log of the extension's own recent warnings and errors (at most 20), without party codes or video addresses, used only when you choose Copy debug info. This is cleared when the browser closes.</li>
+    <li>the party you are currently in and its recent chat, so you can rejoin after reloading a page. This is cleared when the browser closes.</li>
   </ul>
   <p>Uninstalling the extension deletes all of it.</p>
 
@@ -71,15 +74,19 @@
       <tr><td>A random identifier for your browser profile</td><td>So you keep your place in the party (for example as host) after reloading the page or reconnecting. It is created by the extension and not linked to your identity.</td></tr>
       <tr><td>Chat messages and reactions</td><td>To show them to the other members.</td></tr>
       <tr><td>The address and title of the video, and its play/pause state and position</td><td>So everyone watches the same video at the same moment.</td></tr>
-      <tr><td>Status such as "watching an ad" or "buffering"</td><td>So the party can wait for you.</td></tr>
+      <tr><td>Status such as "watching an ad", "buffering", "be right back" or "ready"</td><td>So the party can wait for you.</td></tr>
+      <tr><td>Videos you add to Up next or put in a video poll (their address and title), your 👍 and votes, and when the party's video reaches its credits or ends</td><td>So the party can choose what to watch next and play it for everyone.</td></tr>
     </tbody>
   </table>
   <p>The server forwards this data to the other members of your party and keeps the current room
-  state in memory only. It does not write chat messages or party data to disk and keeps no record of
-  them after a room is deleted. The server software does not log who connects or what they send.</p>
+  state in memory only. That includes who said "be right back" and since when, who answered "ready"
+  to a ready check while it runs, and the party's Up next list, open video poll and vote, with who
+  added, liked or voted for what. It does not write chat messages or party data to disk and keeps no record of
+  them after a room is deleted. The server software does not log who connects or what they send. Once a minute it logs only totals, such as how many parties, members and messages there were.</p>
   <p>Like any server, it sees the IP address of each connection. It keeps IP addresses in memory
-  only, to limit how many connections and new parties one address can open, and forgets them about
-  10 minutes after that address's last activity. They are never written to disk.</p>
+  only, to limit how many connections, parties and party members one address can have, and forgets
+  them about 10 minutes after that address's last activity, or when the parties it started have
+  ended, whichever is later. They are never written to disk.</p>
   <p>The room server runs on <a href="https://fly.io">Fly.io</a>, whose network handles the
   connection on the way to the server. Fly.io may keep standard network and request logs (such as
   IP address and time of connection) for security and operations, under its own
@@ -88,6 +95,18 @@
   only with people you want to watch with.</p>
   <p>If you point the extension at a different room server in its settings, that server's operator,
   not TeeU, handles your party data.</p>
+
+  <h2>Links in the chat</h2>
+  <p>A link sent in the party chat opens only when you click it, in a new tab. The extension doesn't
+  visit it. When a message links to a YouTube video, or a YouTube video is added to Up next or a video
+  poll, your browser asks YouTube for that video's title (unless the party already has it) and loads
+  its preview image from YouTube's image server, to show it under the message, in the Up next list or
+  in the poll. These
+  requests go straight from your browser to YouTube, without your YouTube cookies, so YouTube sees
+  your IP address and which video was linked, under
+  <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The cards over the video
+  that announce a switch load the same preview images. A link to a Netflix video gets a card without
+  any request.</p>
 
   <h2>What the extension does not do</h2>
   <ul>
@@ -99,6 +118,12 @@
   <p>The use of information received from Chrome APIs follows the
   <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>,
   including the Limited Use requirements.</p>
+  <p>In Firefox, the add-on declares the data in the table above when you install it, under
+  Firefox's categories: personal communications (chat messages and reactions), website activity
+  (play, pause and seek on the party's video, status such as buffering, watching an ad, being right
+  back or being ready, and votes in the party's polls and quick votes) and website content (the
+  video's address, title and playback position, and the videos members add to Up next or a video
+  poll).</p>
 
   <h2>Children</h2>
   <p>Watchoong is not directed at children under 13 and does not knowingly collect their data.</p>
